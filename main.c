@@ -8,8 +8,8 @@
 #define PLAYERS_PAWNS_ROW 1
 #define ENGINES_PAWNS_ROW 6
 
-#define MAX_TILE 63
-#define MAX_ROW 7
+#define MAX_SQUARE 64
+#define MAX_ROW 8
 #define MAX_COL MAX_ROW
 
 typedef uint64_t BitBoard;
@@ -49,46 +49,74 @@ typedef uint8_t Column;
  */
 typedef uint8_t GameState;
 
-BitBoard bit_mask(Square square) {
+Square allowed_square(Square square) {
+	return square < MAX_SQUARE;
+}
+
+BitBoard bit_mask_from(Square square) {
+	assert(allowed_square(square));
 	return ((BitBoard)1) << square;
 }
 
-void print_bits() {
-	
+void print_bits(BitBoard bits) {
+	for (Square s = MAX_SQUARE; s > 0; s--) {
+		BitBoard check = bit_mask_from(s - 1);
+		if ((bits & check) == check) {
+			fprintf(stdout, "1");
+		} else {
+			fprintf(stdout, "0");
+		}
+		if ((s - 1) % 8 == 0) {
+			fprintf(stdout, "\n");
+		}
+	}
+	fprintf(stdout, "\n");
 }
 
-Square allowed_square(Square square) {
-	return square >= 0 && square <= MAX_TILE;
+void print_bits_from_back(BitBoard bits) {
+	for (Square s = 1; s <= MAX_SQUARE; s++) {
+		if ((bits & 1) == 1) {
+			fprintf(stdout, "1");
+		} else {
+			fprintf(stdout, "0");
+		}
+		bits >>= 1;
+		if (s % 8 == 0) {
+			fprintf(stdout, "\n");
+		}
+	}
+	fprintf(stdout, "\n");
 }
 
 Row allowed_row(Row row) {
-	return row >= 0 && row <= MAX_ROW;
+	return row < MAX_ROW;
 }
 
 Column allowed_column(Column column) {
-	return column >= 0 && column <= MAX_COL;
+	return column < MAX_COL;
 }
 
 void set_square(BitBoard * board, Square square) {
 	assert(allowed_square(square));
-	*board |= bit_mask(square);
+	*board |= bit_mask_from(square);
 }
 
 void set_pawns_rows(BitBoard * pawns, Row rank) {
-	for (int i = 0; i < 8; i++) {
-		*pawns |= bit_mask(i + rank);
+	//TODO: make it O(1) (set a number directly instead of using bit mask)
+	for (int i = 0; i < MAX_COL; i++) {
+		*pawns |= bit_mask_from(i + rank * MAX_COL);
 	}
 }
 
-void main(void) {
+int main(void) {
 	BitBoard players_pawns = 0;
 	BitBoard engines_pawns = 0;
 
 	set_pawns_rows(&players_pawns, PLAYERS_PAWNS_ROW);
 	set_pawns_rows(&engines_pawns, ENGINES_PAWNS_ROW);
 
-	print_bits(players_pawns);
 	print_bits(engines_pawns);
+	print_bits(players_pawns);
 
 	return 0;
 }
