@@ -74,14 +74,14 @@ void print_bits(BitBoard bits) {
 }
 
 void print_bits_from_back(BitBoard bits) {
-	for (Square s = 1; s <= MAX_SQUARE; s++) {
+	for (Square s = 0; s < MAX_SQUARE; s++) {
 		if ((bits & 1) == 1) {
 			fprintf(stdout, "1");
 		} else {
 			fprintf(stdout, "0");
 		}
 		bits >>= 1;
-		if (s % 8 == 0) {
+		if ((s + 1) % 8 == 0) {
 			fprintf(stdout, "\n");
 		}
 	}
@@ -116,7 +116,9 @@ int main(void) {
 	set_pawns_rows(&engines_pawns, ENGINES_PAWNS_ROW);
 
 	print_bits(engines_pawns);
+	print_bits_from_back(engines_pawns);
 	print_bits(players_pawns);
+	print_bits_from_back(players_pawns);
 
 	return 0;
 }
