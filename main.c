@@ -14,9 +14,9 @@
 #define SINGLE_PAWN_MOVE 1
 #define DOUBLE_PAWN_MOVE 2
 
-#define MAX_SQUARE 64
-#define MAX_ROW 8
-#define MAX_COL MAX_ROW
+#define SQUARES_AMOUNT 64
+#define ROWS_AMOUNT 8
+#define COLS_AMOUNT ROWS_AMOUNT
 
 typedef int8_t Direction;
 
@@ -58,7 +58,7 @@ typedef uint8_t Column;
 typedef uint8_t GameState;
 
 Square allowed_square(Square square) {
-	return square < MAX_SQUARE;
+	return square < SQUARES_AMOUNT;
 }
 
 BitBoard bit_mask_from(Square square) {
@@ -67,7 +67,7 @@ BitBoard bit_mask_from(Square square) {
 }
 
 void print_bits(BitBoard bits) {
-	for (Square s = MAX_SQUARE; s > 0; s--) {
+	for (Square s = SQUARES_AMOUNT; s > 0; s--) {
 		BitBoard check = bit_mask_from(s - 1);
 		if ((bits & check) == check) {
 			fprintf(stdout, "1");
@@ -82,7 +82,7 @@ void print_bits(BitBoard bits) {
 }
 
 void print_bits_from_back(BitBoard bits) {
-	for (Square s = 0; s < MAX_SQUARE; s++) {
+	for (Square s = 0; s < SQUARES_AMOUNT; s++) {
 		if ((bits & 1) == 1) {
 			fprintf(stdout, "1");
 		} else {
@@ -97,11 +97,11 @@ void print_bits_from_back(BitBoard bits) {
 }
 
 Row allowed_row(Row row) {
-	return row < MAX_ROW;
+	return row < ROWS_AMOUNT;
 }
 
 Column allowed_column(Column column) {
-	return column < MAX_COL;
+	return column < COLS_AMOUNT;
 }
 
 void set_square(BitBoard * board, Square square) {
@@ -115,9 +115,9 @@ void remove_square(BitBoard * board, Square square) {
 }
 
 void set_pawns_rows(BitBoard * pawns, Row rank) {
-	//TODO: make it O(1) (set a number directly instead of using bit mask)
-	for (int i = 0; i < MAX_COL; i++) {
-		*pawns |= bit_mask_from(i + rank * MAX_COL);
+	// TODO: make it O(1) (set a number directly instead of using bit mask)
+	for (int i = 0; i < COLS_AMOUNT; i++) {
+		*pawns |= bit_mask_from(i + rank * COLS_AMOUNT);
 	}
 }
 
@@ -140,7 +140,7 @@ void move_pawn(BitBoard * pawns, Square square, Direction dir, uint8_t times) {
 	assert(allowed_square_moves_for_pawn(times));
 
 	remove_square(pawns, square);
-	set_square(pawns, square + dir * MAX_COL * times);
+	set_square(pawns, square + dir * COLS_AMOUNT * times);
 }
 
 void double_pawn_move(BitBoard * pawns, Square square, Direction dir) {
@@ -157,8 +157,8 @@ int main(void) {
 	set_pawns_rows(&engines_pawns, ENGINES_PAWNS_ROW);
 	set_pawns_rows(&players_pawns, PLAYERS_PAWNS_ROW);
 
-	single_pawn_move(&engines_pawns, 8*ENGINES_PAWNS_ROW + 1, ENGINES_PAWNS_DIR);
-	double_pawn_move(&players_pawns, 8*PLAYERS_PAWNS_ROW + 2, PLAYERS_PAWNS_DIR);
+	single_pawn_move(&engines_pawns, COLS_AMOUNT * ENGINES_PAWNS_ROW + 1, ENGINES_PAWNS_DIR);
+	double_pawn_move(&players_pawns, COLS_AMOUNT * PLAYERS_PAWNS_ROW + 2, PLAYERS_PAWNS_DIR);
 
 	print_bits(engines_pawns);
 	print_bits_from_back(engines_pawns);
