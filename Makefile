@@ -4,7 +4,7 @@
 # -------------------------- #
 
 # Source codes
-SOURCE = main.c
+SOURCE = main.c pawn.c utils.c
 
 # Target name
 BINARY = main

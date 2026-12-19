@@ -1,0 +1,61 @@
+#include <stdio.h>
+#include <assert.h>
+
+#include "utils.h"
+
+Square allowed_square(Square square) {
+	return square < SQUARES_AMOUNT;
+}
+
+BitBoard bit_mask_from(Square square) {
+	assert(allowed_square(square));
+	return ((BitBoard)1) << square;
+}
+
+void print_bits(BitBoard bits) {
+	for (Square s = SQUARES_AMOUNT; s > 0; s--) {
+		BitBoard check = bit_mask_from(s - 1);
+		if ((bits & check) == check) {
+			fprintf(stdout, "1");
+		} else {
+			fprintf(stdout, "0");
+		}
+		if ((s - 1) % 8 == 0) {
+			fprintf(stdout, "\n");
+		}
+	}
+	fprintf(stdout, "\n");
+}
+
+void print_bits_from_back(BitBoard bits) {
+	for (Square s = 0; s < SQUARES_AMOUNT; s++) {
+		if ((bits & 1) == 1) {
+			fprintf(stdout, "1");
+		} else {
+			fprintf(stdout, "0");
+		}
+		bits >>= 1;
+		if ((s + 1) % 8 == 0) {
+			fprintf(stdout, "\n");
+		}
+	}
+	fprintf(stdout, "\n");
+}
+
+Row allowed_row(Row row) {
+	return row < ROWS_AMOUNT;
+}
+
+Column allowed_column(Column column) {
+	return column < COLS_AMOUNT;
+}
+
+void set_square(BitBoard * board, Square square) {
+	assert(allowed_square(square));
+	*board |= bit_mask_from(square);
+}
+
+void remove_square(BitBoard * board, Square square) {
+	assert(allowed_square(square));
+	*board &= ~bit_mask_from(square);
+}
