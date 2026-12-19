@@ -8,9 +8,17 @@
 #define PLAYERS_PAWNS_ROW 1
 #define ENGINES_PAWNS_ROW 6
 
+#define PLAYERS_PAWNS_DIR 1
+#define ENGINES_PAWNS_DIR -1
+
+#define SINGLE_PAWN_MOVE 1
+#define DOUBLE_PAWN_MOVE 2
+
 #define MAX_SQUARE 64
 #define MAX_ROW 8
 #define MAX_COL MAX_ROW
+
+typedef int8_t Direction;
 
 typedef uint64_t BitBoard;
 typedef uint8_t Square;
@@ -101,6 +109,11 @@ void set_square(BitBoard * board, Square square) {
 	*board |= bit_mask_from(square);
 }
 
+void remove_square(BitBoard * board, Square square) {
+	assert(allowed_square(square));
+	*board &= ~bit_mask_from(square);
+}
+
 void set_pawns_rows(BitBoard * pawns, Row rank) {
 	//TODO: make it O(1) (set a number directly instead of using bit mask)
 	for (int i = 0; i < MAX_COL; i++) {
@@ -108,12 +121,44 @@ void set_pawns_rows(BitBoard * pawns, Row rank) {
 	}
 }
 
+int allowed_direction(Direction dir) {
+	return dir == PLAYERS_PAWNS_DIR || dir == ENGINES_PAWNS_DIR;
+}
+
+int not_empty_square(BitBoard board, Square square) {
+	BitBoard mask = bit_mask_from(square);
+	return (board & mask) == mask;
+}
+
+int allowed_square_moves_for_pawn(uint8_t times) {
+	return times == SINGLE_PAWN_MOVE || times == DOUBLE_PAWN_MOVE;
+}
+
+void move_pawn(BitBoard * pawns, Square square, Direction dir, uint8_t times) {
+	assert(allowed_direction(dir));
+	assert(not_empty_square(*pawns, square));
+	assert(allowed_square_moves_for_pawn(times));
+
+	remove_square(pawns, square);
+	set_square(pawns, square + dir * MAX_COL * times);
+}
+
+void double_pawn_move(BitBoard * pawns, Square square, Direction dir) {
+	move_pawn(pawns, square, dir, DOUBLE_PAWN_MOVE);
+}
+void single_pawn_move(BitBoard * pawns, Square square, Direction dir) {
+	move_pawn(pawns, square, dir, SINGLE_PAWN_MOVE);
+}
+
 int main(void) {
 	BitBoard players_pawns = 0;
 	BitBoard engines_pawns = 0;
 
-	set_pawns_rows(&players_pawns, PLAYERS_PAWNS_ROW);
 	set_pawns_rows(&engines_pawns, ENGINES_PAWNS_ROW);
+	set_pawns_rows(&players_pawns, PLAYERS_PAWNS_ROW);
+
+	single_pawn_move(&engines_pawns, 8*ENGINES_PAWNS_ROW + 1, ENGINES_PAWNS_DIR);
+	double_pawn_move(&players_pawns, 8*PLAYERS_PAWNS_ROW + 2, PLAYERS_PAWNS_DIR);
 
 	print_bits(engines_pawns);
 	print_bits_from_back(engines_pawns);
