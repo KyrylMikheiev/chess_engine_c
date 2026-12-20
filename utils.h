@@ -11,6 +11,14 @@
 #define COLS_AMOUNT ROWS_AMOUNT
 
 typedef int8_t Direction;
+typedef enum PieceChar {
+	PAWN = 'p',
+	ROOK = 'r',
+	KNIGHT = 'n',
+	BISHOP = 'b',
+	QUEEN = 'q',
+	KING = 'k'
+} Piece;
 
 typedef uint64_t BitBoard;
 typedef uint8_t Square;
@@ -51,8 +59,8 @@ typedef uint8_t GameState;
 
 Square allowed_square(Square square);
 BitBoard bit_mask_from(Square square);
-void print_bits(BitBoard bits);
-void print_bits_from_back(BitBoard bits);
+void print_pieces(BitBoard bits, Piece piece);
+void print_pieces_from_back(BitBoard bits, Piece piece);
 Row allowed_row(Row row);
 Column allowed_column(Column column);
 void set_square(BitBoard * board, Square square);

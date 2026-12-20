@@ -11,10 +11,10 @@ int main(void) {
 	single_pawn_move(&engines_pawns, COLS_AMOUNT * ENGINES_PAWNS_ROW + 1, ENGINES_PAWNS_DIR);
 	double_pawn_move(&players_pawns, COLS_AMOUNT * PLAYERS_PAWNS_ROW + 2, PLAYERS_PAWNS_DIR);
 
-	print_bits(engines_pawns);
-	print_bits_from_back(engines_pawns);
-	print_bits(players_pawns);
-	print_bits_from_back(players_pawns);
+	print_pieces(engines_pawns, PAWN);
+	print_pieces_from_back(engines_pawns, PAWN);
+	print_pieces(players_pawns, PAWN);
+	print_pieces_from_back(players_pawns, PAWN);
 
 	return 0;
 }

@@ -12,13 +12,13 @@ BitBoard bit_mask_from(Square square) {
 	return ((BitBoard)1) << square;
 }
 
-void print_bits(BitBoard bits) {
+void print_pieces(BitBoard bits, Piece piece) {
 	for (Square s = SQUARES_AMOUNT; s > 0; s--) {
 		BitBoard check = bit_mask_from(s - 1);
 		if ((bits & check) == check) {
-			fprintf(stdout, "1");
+			fprintf(stdout, "%c ", piece);
 		} else {
-			fprintf(stdout, "0");
+			fprintf(stdout, "- ");
 		}
 		if ((s - 1) % 8 == 0) {
 			fprintf(stdout, "\n");
@@ -27,12 +27,12 @@ void print_bits(BitBoard bits) {
 	fprintf(stdout, "\n");
 }
 
-void print_bits_from_back(BitBoard bits) {
+void print_pieces_from_back(BitBoard bits, Piece piece) {
 	for (Square s = 0; s < SQUARES_AMOUNT; s++) {
 		if ((bits & 1) == 1) {
-			fprintf(stdout, "1");
+			fprintf(stdout, "%c ", piece);
 		} else {
-			fprintf(stdout, "0");
+			fprintf(stdout, "- ");
 		}
 		bits >>= 1;
 		if ((s + 1) % 8 == 0) {
