@@ -59,3 +59,8 @@ void remove_square(BitBoard * board, Square square) {
 	assert(allowed_square(square));
 	*board &= ~bit_mask_from(square);
 }
+
+int not_empty_square(BitBoard board, Square square) {
+	BitBoard mask = bit_mask_from(square);
+	return (board & mask) == mask;
+}

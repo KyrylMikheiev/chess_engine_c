@@ -16,7 +16,6 @@ void set_pawns_rows(BitBoard * pawns, Row rank);
 int allowed_pawn_direction(Direction dir);
 int not_empty_square(BitBoard board, Square square);
 int allowed_square_moves_for_pawn(uint8_t times);
-void move_pawn(BitBoard * pawns, Square square, Direction dir, uint8_t times);
 void double_pawn_move(BitBoard * pawns, Square square, Direction dir);
 void single_pawn_move(BitBoard * pawns, Square square, Direction dir);
 

@@ -15,11 +15,6 @@ int allowed_pawn_direction(Direction dir) {
 	return dir == PLAYERS_PAWNS_DIR || dir == ENGINES_PAWNS_DIR;
 }
 
-int not_empty_square(BitBoard board, Square square) {
-	BitBoard mask = bit_mask_from(square);
-	return (board & mask) == mask;
-}
-
 int allowed_square_moves_for_pawn(uint8_t times) {
 	return times == SINGLE_PAWN_MOVE || times == DOUBLE_PAWN_MOVE;
 }

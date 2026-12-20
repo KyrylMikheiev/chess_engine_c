@@ -65,5 +65,6 @@ Row allowed_row(Row row);
 Column allowed_column(Column column);
 void set_square(BitBoard * board, Square square);
 void remove_square(BitBoard * board, Square square);
+int not_empty_square(BitBoard board, Square square);
 
 #endif
